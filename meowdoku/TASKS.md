@@ -4,6 +4,8 @@
 
 ## Open
 
+- [ ] **Desktop size bar centering** (S4) — `.size-bar` controls sit at viewport left on wide screens. Fix: wrap in `.size-bar-inner` (max-width 520px centered). Files: `index.html`, `style.css`.
+- [ ] **Grid-size N−1 retry** (S4) — 9×9 puzzles detected as 10×10 because the game's outer colored frame counts as an extra gap-band. Fix: after clustering at detected n, retry at n−1 if `colorCount < n`. Files: `image.js` (`_sampleCells` helper, `_extractGrid` retry, `_showModal` retry).
 - [ ] **Verify Solve-button text color** — set to `#111` in S3 but user reported it still looked light at session end (likely deploy/browser cache). Confirm after deploy; investigate specificity if it persists.
 - [ ] **Rotate the Gemini API key** — key was pasted in plaintext during S3. It never entered the repo (localStorage only), but rotate it in Google Cloud Console to be safe.
 - [ ] **Preset puzzles** — 2–3 encoded example puzzles, "Load Example" button → `docs/tasks/preset-puzzles.md`
