@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Awardhunt</title>
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+  <header class="hero">
+    <a class="back" href="../">← Playground</a>
+    <h1>AWARDHUNT</h1>
+    <p class="hero-sub">Business class, paid in points</p>
+  </header>
+
+  <main>
+
+    <!-- ── Balances ── -->
+    <section id="tab-balances" class="tab-panel">
+      <section class="panel">
+        <h2>Your points</h2>
+        <p class="dim small">
+          Stored only in this browser. Nothing is sent anywhere.
+        </p>
+
+        <label class="field">
+          <span class="field-label">American Express Membership Rewards</span>
+          <input id="balance-amex" type="text" inputmode="numeric" autocomplete="off"
+                 placeholder="0" class="num-input">
+        </label>
+
+        <h3>Airline miles you already hold</h3>
+        <div id="airline-balances" class="balance-list"></div>
+
+        <button type="button" id="balances-save" class="primary">Save balances</button>
+        <p id="balances-status" class="dim small" aria-live="polite"></p>
+      </section>
+    </section>
+
+    <!-- ── Search ── -->
+    <section id="tab-search" class="tab-panel hidden">
+      <section class="panel">
+        <h2>Where from?</h2>
+
+        <div class="seg" role="group" aria-label="Origin type">
+          <button type="button" class="seg-btn active" data-origin-mode="country">Country</button>
+          <button type="button" class="seg-btn" data-origin-mode="airport">Airport</button>
+        </div>
+
+        <label class="field">
+          <span class="field-label" id="origin-label">Departure country</span>
+          <select id="origin-select" class="select"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Destination region</span>
+          <select id="dest-select" class="select"></select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Trip type</span>
+          <select id="trip-select" class="select">
+            <option value="oneway">One way</option>
+            <option value="roundtrip">Round trip</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field-label">Passengers</span>
+          <select id="pax-select" class="select">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+        </label>
+
+        <button type="button" id="search-btn" class="primary">Find best value</button>
+      </section>
+
+      <section class="panel recent hidden" id="recent-section">
+        <h3>Recent searches</h3>
+        <ul id="recent-list" class="recent-list"></ul>
+      </section>
+    </section>
+
+    <!-- ── Results ── -->
+    <section id="tab-results" class="tab-panel hidden">
+      <section id="results-empty" class="panel">
+        <p class="dim">No search yet — head to <strong>Search</strong> to compare programs.</p>
+      </section>
+
+      <div id="availability-notice" class="notice hidden"></div>
+
+      <div id="results-list"></div>
+
+      <section id="results-dynamic" class="panel hidden">
+        <h3>Dynamic pricing — can't be estimated</h3>
+        <p class="dim small">
+          These programs price awards dynamically, so there's no published chart to quote from.
+          Check them directly if the fixed-chart options above don't have space.
+        </p>
+        <div id="dynamic-list" class="chip-list"></div>
+      </section>
+    </section>
+
+    <!-- ── Reference ── -->
+    <section id="tab-reference" class="tab-panel hidden">
+      <section class="panel">
+        <h2>Amex transfer partners</h2>
+        <p id="reference-checked" class="dim small"></p>
+        <div id="bonus-list" class="bonus-list"></div>
+      </section>
+
+      <div id="partner-list"></div>
+    </section>
+
+  </main>
+
+  <nav class="tabbar" role="tablist">
+    <button type="button" class="tab-btn active" data-tab="balances">
+      <span class="tab-icon">◆</span><span class="tab-text">Points</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="search">
+      <span class="tab-icon">➔</span><span class="tab-text">Search</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="results">
+      <span class="tab-icon">★</span><span class="tab-text">Results</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="reference">
+      <span class="tab-icon">≡</span><span class="tab-text">Partners</span>
+    </button>
+  </nav>
+
+  <script src="data.js?v=1"></script>
+  <script src="points.js?v=1"></script>
+  <script src="providers.js?v=1"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
